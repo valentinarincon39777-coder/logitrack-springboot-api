@@ -9,6 +9,9 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 @Entity
 @Table(name = "auditoria")
 @Getter
@@ -50,9 +53,11 @@ public class Auditoria {
     @Column(name = "registro_afectado_id", nullable = false)
     private Long registroAfectadoId;
 
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "valores_anteriores", columnDefinition = "json")
     private String valoresAnteriores;
 
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "valores_nuevos", columnDefinition = "json")
     private String valoresNuevos;
 }
