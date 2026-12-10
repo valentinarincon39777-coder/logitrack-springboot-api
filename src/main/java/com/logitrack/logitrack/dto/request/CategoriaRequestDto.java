@@ -1,0 +1,21 @@
+
+package com.logitrack.logitrack.dto.request;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+@Schema(description = "Datos para registrar o actualizar una categoria")
+public record CategoriaRequestDto(
+
+        @Schema(description = "Nombre de la categoria", example = "Alimentos")
+        @NotBlank(message = "El nombre de la categoria es obligatorio")
+        @Size(max = 100, message = "El nombre no puede superar los 100 caracteres")
+        String nombre,
+
+        @Schema(description = "Descripcion opcional de la categoria",
+                example = "Productos alimenticios")
+        @Size(max = 255, message = "La descripcion no puede superar los 255 caracteres")
+        String descripcion
+
+) {}
