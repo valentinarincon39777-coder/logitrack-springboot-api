@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -39,7 +40,7 @@ public class UsuarioBodega {
     @JoinColumn(name = "bodega_id", nullable = false)
     private Bodega bodega;
 
-    @Column(name = "fecha_asignacion", nullable = false,
-            insertable = false, updatable = false)
+    @CreationTimestamp
+    @Column(name = "fecha_asignacion", nullable = false, updatable = false)
     private LocalDateTime fechaAsignacion;
 }

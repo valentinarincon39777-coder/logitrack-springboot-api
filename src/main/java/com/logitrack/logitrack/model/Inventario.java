@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -38,11 +39,7 @@ public class Inventario {
     @Column(name = "cantidad", nullable = false)
     private Integer cantidad = 0;
 
-    @Column(
-            name = "fecha_actualizacion",
-            nullable = false,
-            insertable = false,
-            updatable = false
-    )
+    @UpdateTimestamp
+    @Column(name = "fecha_actualizacion", nullable = false)
     private LocalDateTime fechaActualizacion;
 }

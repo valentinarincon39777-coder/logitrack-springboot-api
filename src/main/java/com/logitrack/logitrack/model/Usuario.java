@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -47,7 +48,7 @@ public class Usuario {
             columnDefinition = "enum('PENDIENTE','ACTIVO','INACTIVO')")
     private EstadoUsuario estado = EstadoUsuario.PENDIENTE;
 
-    @Column(name = "fecha_registro", nullable = false,
-            insertable = false, updatable = false)
+    @CreationTimestamp
+    @Column(name = "fecha_registro", nullable = false, updatable = false)
     private LocalDateTime fechaRegistro;
 }

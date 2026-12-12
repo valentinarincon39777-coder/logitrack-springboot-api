@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -28,12 +29,8 @@ public class Movimiento {
     )
     private TipoMovimiento tipo;
 
-    @Column(
-            name = "fecha",
-            nullable = false,
-            insertable = false,
-            updatable = false
-    )
+    @CreationTimestamp
+    @Column(name = "fecha", nullable = false, updatable = false)
     private LocalDateTime fecha;
 
     @ManyToOne(fetch = FetchType.LAZY)

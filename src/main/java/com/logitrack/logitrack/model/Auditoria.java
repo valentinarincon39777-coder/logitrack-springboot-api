@@ -9,6 +9,7 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -31,12 +32,8 @@ public class Auditoria {
     )
     private TipoOperacionAuditoria tipoOperacion;
 
-    @Column(
-            name = "fecha",
-            nullable = false,
-            insertable = false,
-            updatable = false
-    )
+    @CreationTimestamp
+    @Column(name = "fecha", nullable = false, updatable = false)
     private LocalDateTime fecha;
 
     @ManyToOne(fetch = FetchType.LAZY)
