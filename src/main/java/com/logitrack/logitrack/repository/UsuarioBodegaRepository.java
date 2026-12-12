@@ -16,4 +16,6 @@ public interface UsuarioBodegaRepository extends JpaRepository<UsuarioBodega, Lo
 
     List<UsuarioBodega> findByBodegaId(Long bodegaId);
 
+    boolean existsByBodegaId(Long bodegaId);
+
 }

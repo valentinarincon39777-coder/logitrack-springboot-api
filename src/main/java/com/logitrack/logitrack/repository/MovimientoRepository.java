@@ -20,4 +20,15 @@ public interface MovimientoRepository extends JpaRepository<Movimiento, Long> {
             LocalDateTime fin
     );
 
+
+    List<Movimiento> findByBodegaOrigenIdOrBodegaDestinoId(
+            Long origenId,
+            Long destinoId
+    );
+
+    boolean existsByBodegaOrigenIdOrBodegaDestinoId(
+            Long origenId,
+            Long destinoId
+    );
+
 }

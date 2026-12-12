@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import com.logitrack.logitrack.model.enums.Rol;
 
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
@@ -16,5 +17,11 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     boolean existsByCorreo(String correo);
 
     List<Usuario> findByEstado(EstadoUsuario estado);
+
+
+    boolean existsByCorreoAndIdNot(String correo, Long id);
+
+    boolean existsByRol(Rol rol);
+
 
 }

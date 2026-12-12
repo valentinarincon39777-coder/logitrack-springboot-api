@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.jpa.repository.Query;
 
 @Repository
 public interface InventarioRepository extends JpaRepository<Inventario, Long> {
@@ -20,5 +21,17 @@ public interface InventarioRepository extends JpaRepository<Inventario, Long> {
     List<Inventario> findByProductoId(Long productoId);
 
     List<Inventario> findByCantidadLessThan(Integer cantidad);
+
+    boolean existsByProductoId(Long productoId);
+
+    boolean existsByBodegaId(Long bodegaId);
+
+    @Query("""
+        SELECT COALESCE(SUM(i.cantidad), 0)
+        FROM Inventario i
+        WHERE i.bodega.id = :bodegaId
+        """)
+    Long sumarCantidadPorBodega(Long bodegaId);
+
 
 }
