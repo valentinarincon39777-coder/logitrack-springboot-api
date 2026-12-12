@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.Query;
+import com.logitrack.logitrack.dto.response.StockTotalProductoResponseDto;
 
 @Repository
 public interface InventarioRepository extends JpaRepository<Inventario, Long> {
@@ -33,5 +34,24 @@ public interface InventarioRepository extends JpaRepository<Inventario, Long> {
         """)
     Long sumarCantidadPorBodega(Long bodegaId);
 
+
+
+
+
+
+
+    @Query("""
+        SELECT new com.logitrack.logitrack.dto.response.StockTotalProductoResponseDto(
+            p.id,
+            p.codigo,
+            p.nombre,
+            SUM(i.cantidad)
+        )
+        FROM Inventario i
+        JOIN i.producto p
+        GROUP BY p.id, p.codigo, p.nombre
+        ORDER BY p.nombre
+        """)
+    List<StockTotalProductoResponseDto> stockTotalPorProducto();
 
 }
