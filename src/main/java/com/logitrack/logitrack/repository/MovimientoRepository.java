@@ -1,4 +1,23 @@
 package com.logitrack.logitrack.repository;
 
-public class MovimientoRepository {
+import com.logitrack.logitrack.model.Movimiento;
+import com.logitrack.logitrack.model.enums.TipoMovimiento;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Repository
+public interface MovimientoRepository extends JpaRepository<Movimiento, Long> {
+
+    List<Movimiento> findByUsuarioId(Long usuarioId);
+
+    List<Movimiento> findByTipo(TipoMovimiento tipo);
+
+    List<Movimiento> findByFechaBetween(
+            LocalDateTime inicio,
+            LocalDateTime fin
+    );
+
 }
