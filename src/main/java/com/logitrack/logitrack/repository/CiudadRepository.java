@@ -16,4 +16,12 @@ public interface CiudadRepository extends JpaRepository<Ciudad, Long> {
             Long departamentoId
     );
 
+    boolean existsByNombreAndDepartamentoIdAndIdNot(
+            String nombre,
+            Long departamentoId,
+            Long id
+    );
+
+    boolean existsByDepartamentoId(Long departamentoId);
+
 }

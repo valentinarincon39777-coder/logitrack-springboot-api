@@ -9,4 +9,6 @@ public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
 
     boolean existsByNombre(String nombre);
 
+    boolean existsByNombreAndIdNot(String nombre, Long id);
+
 }

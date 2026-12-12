@@ -9,6 +9,11 @@ import java.util.List;
 @Repository
 public interface BodegaRepository extends JpaRepository<Bodega, Long> {
 
-    List<Bodega> findByCiudadId(Long ciudadId);
+
+
+
+    boolean existsByCiudadId(Long ciudadId);
+
+    List<Bodega> findByEncargadoId(Long encargadoId);
 
 }

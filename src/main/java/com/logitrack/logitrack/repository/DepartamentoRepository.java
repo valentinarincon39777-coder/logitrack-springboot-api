@@ -9,4 +9,6 @@ public interface DepartamentoRepository extends JpaRepository<Departamento, Long
 
     boolean existsByNombre(String nombre);
 
+    boolean existsByNombreAndIdNot(String nombre, Long id);
+
 }

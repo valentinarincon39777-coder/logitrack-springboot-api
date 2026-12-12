@@ -13,7 +13,7 @@ public class UsuarioAutenticado {
 
     private final UsuarioRepository usuarioRepository;
 
-    public Usuario obtener() {>
+    public Usuario obtener() {
 
         Authentication autenticacion = SecurityContextHolder
                 .getContext()
