@@ -109,7 +109,7 @@ public class GlobalExceptionHandler {
                 .body(new ErrorResponse(
                         LocalDateTime.now(),
                         HttpStatus.UNAUTHORIZED.value(),
-                        "Autenticacion invalida",
+                        ex.getMessage(),
                         "UNAUTHORIZED"
                 ));
     }
@@ -123,7 +123,7 @@ public class GlobalExceptionHandler {
                 .body(new ErrorResponse(
                         LocalDateTime.now(),
                         HttpStatus.FORBIDDEN.value(),
-                        "No tienes permisos para realizar esta operacion",
+                        ex.getMessage(),
                         "FORBIDDEN"
                 ));
     }
