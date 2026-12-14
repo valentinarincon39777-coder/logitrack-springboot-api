@@ -206,14 +206,7 @@ public class UsuarioServiceImpl implements UsuarioService {
     public UsuarioResponseDto actualizar(
             Long id, UsuarioActualizarRequestDto dto) {
 
-        Usuario responsable = usuarioAutenticado.obtener();
-
-        if (responsable.getRol() != Rol.ADMIN
-                && !responsable.getId().equals(id)) {
-
-            throw new AccessDeniedException(
-                    "No tienes permisos para modificar este usuario");
-        }
+        Usuario responsable = usuarioAutenticado.obtenerAdmin();
 
         Usuario usuario = buscarUsuario(id);
 
