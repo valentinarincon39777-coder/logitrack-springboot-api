@@ -54,4 +54,9 @@ public interface InventarioRepository extends JpaRepository<Inventario, Long> {
         """)
     List<StockTotalProductoResponseDto> stockTotalPorProducto();
 
+    List<Inventario> findByBodegaIdAndCantidadLessThan(
+            Long bodegaId, Integer cantidad);
+
+
+
 }
