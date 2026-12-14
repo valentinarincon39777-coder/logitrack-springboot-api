@@ -30,8 +30,7 @@ public record BodegaRequestDto(
         @Positive(message = "El ID de la ciudad debe ser positivo")
         Long ciudadId,
 
-        @Schema(description = "ID del empleado encargado de la bodega", example = "3",
-                nullable = true)
+        @Schema(description = "ID del encargado. Debe ser null al crear una bodega y solo se utiliza al actualizar.")
         @Positive(message = "El ID del encargado debe ser positivo")
         Long encargadoId
 
