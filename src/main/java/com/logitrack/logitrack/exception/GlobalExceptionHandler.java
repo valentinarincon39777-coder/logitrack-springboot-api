@@ -14,13 +14,19 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import lombok.extern.slf4j.Slf4j;
+
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
 @RestControllerAdvice
+@Slf4j
 public class GlobalExceptionHandler {
-
     // Recurso no encontrado: 404
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<ErrorResponse> handlerNotFound(
@@ -150,6 +156,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handlerGenericErrors(
             Exception ex) {
 
+        log.error("Error interno inesperado", ex);
+
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ErrorResponse(
                         LocalDateTime.now(),
@@ -158,4 +166,65 @@ public class GlobalExceptionHandler {
                         "INTERNAL_SERVER_ERROR"
                 ));
     }
+
+
+    // Parametros con tipos o formatos incorrectos: 400
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handlerTypeMismatch(
+            MethodArgumentTypeMismatchException ex) {
+
+        return ResponseEntity.badRequest()
+                .body(new ErrorResponse(
+                        LocalDateTime.now(),
+                        HttpStatus.BAD_REQUEST.value(),
+                        "El parametro " + ex.getName() + " no es valido",
+                        "INVALID_PARAMETER"
+                ));
+    }
+
+    // Parametros obligatorios faltantes: 400
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ErrorResponse> handlerMissingParameter(
+            MissingServletRequestParameterException ex) {
+
+        return ResponseEntity.badRequest()
+                .body(new ErrorResponse(
+                        LocalDateTime.now(),
+                        HttpStatus.BAD_REQUEST.value(),
+                        "Falta el parametro " + ex.getParameterName(),
+                        "MISSING_PARAMETER"
+                ));
+    }
+
+    // Metodo HTTP no permitido: 405
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> handlerMethodNotSupported(
+            HttpRequestMethodNotSupportedException ex) {
+
+        return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED)
+                .headers(ex.getHeaders())
+                .body(new ErrorResponse(
+                        LocalDateTime.now(),
+                        HttpStatus.METHOD_NOT_ALLOWED.value(),
+                        "Metodo HTTP no permitido",
+                        "METHOD_NOT_ALLOWED"
+                ));
+    }
+
+    // Tipo de contenido no soportado: 415
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> handlerMediaTypeNotSupported(
+            HttpMediaTypeNotSupportedException ex) {
+
+        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE)
+                .headers(ex.getHeaders())
+                .body(new ErrorResponse(
+                        LocalDateTime.now(),
+                        HttpStatus.UNSUPPORTED_MEDIA_TYPE.value(),
+                        "El tipo de contenido enviado no es compatible",
+                        "UNSUPPORTED_MEDIA_TYPE"
+                ));
+    }
+
+
 }
