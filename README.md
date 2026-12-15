@@ -165,7 +165,7 @@ logitrack/
 └── README.md
 ```
 
-> La carpeta `pruebas/` contiene las capturas de funcionamiento de la aplicación. El frontend se distribuye de manera independiente al repositorio del backend. Se omiten los archivos y directorios generados automáticamente durante la compilación.
+> La carpeta `xx` contiene las capturas de funcionamiento de la aplicación. El frontend se distribuye de manera independiente al repositorio del backend. Se omiten los archivos y directorios generados automáticamente durante la compilación.
 
 ### Modelo de base de datos
 
@@ -387,7 +387,7 @@ El backend debe encontrarse en ejecución para acceder a estas direcciones.
 <details>
 <summary><strong>Visualización general de Swagger UI</strong></summary>
 
-![Documentación Swagger de LogiTrack](pruebas/swagger_general.png)
+![Documentación Swagger de LogiTrack](xx/swagger_general.png)
 
 </details>
 
@@ -425,7 +425,7 @@ Los tokens tienen una duración limitada. Cuando expiran, el usuario debe autent
 <details>
 <summary><strong>Prueba de un endpoint protegido desde Swagger</strong></summary>
 
-![Ejecución de un endpoint protegido](pruebas/swagger_endpoint.png)
+![Ejecución de un endpoint protegido](xx/swagger_endpoint.png)
 
 </details>
 
@@ -504,7 +504,7 @@ Se introducen las credenciales del administrador inicial para comprobar la auten
 
 **Resultado esperado:** acceso al panel del administrador después de validar las credenciales.
 
-![Inicio de sesión del administrador](pruebas/01_login_admin.png)
+![Inicio de sesión del administrador](xx/01_login_admin.png)
 
 </details>
 
@@ -515,7 +515,7 @@ Se consulta el panel principal del administrador para visualizar la información
 
 **Resultado esperado:** visualización de los indicadores empresariales obtenidos desde la API REST.
 
-![Dashboard administrativo](pruebas/02_dashboard_admin.png)
+![Dashboard administrativo](xx/02_dashboard_admin.png)
 
 </details>
 
@@ -528,7 +528,7 @@ Posteriormente, se consulta el listado de bodegas para comprobar que el nuevo re
 
 **Resultado esperado:** registro correcto de la bodega y asociación con su ubicación geográfica.
 
-![Gestión de bodegas](pruebas/03_gestion_bodegas.png)
+![Gestión de bodegas](xx/03_gestion_bodegas.png)
 
 </details>
 
@@ -539,7 +539,7 @@ Se registra un producto asociado a una categoría y se actualiza su precio. Adic
 
 **Resultado esperado:** creación, actualización y eliminación de registros según las restricciones de integridad del sistema.
 
-![Gestión de productos](pruebas/04_gestion_productos.png)
+![Gestión de productos](xx/04_gestion_productos.png)
 
 </details>
 
@@ -552,7 +552,7 @@ El administrador aprueba la solicitud y asigna al empleado una bodega.
 
 **Resultado esperado:** cambio del estado del usuario a `ACTIVO` y asignación correcta de la bodega.
 
-![Aprobación y asignación de empleado](pruebas/05_aprobacion_empleado.png)
+![Aprobación y asignación de empleado](xx/05_aprobacion_empleado.png)
 
 </details>
 
@@ -563,7 +563,7 @@ Se inicia sesión con las credenciales del empleado aprobado y se consulta el pa
 
 **Resultado esperado:** acceso a las funcionalidades de inventario y movimientos de su bodega, sin acceso a las funciones administrativas.
 
-![Panel del empleado](pruebas/06_dashboard_empleado.png)
+![Panel del empleado](xx/06_dashboard_empleado.png)
 
 </details>
 
@@ -574,7 +574,7 @@ Se registra una entrada de 100 unidades de un producto en la bodega asignada al 
 
 **Resultado esperado:** registro del movimiento de tipo `ENTRADA` y actualización del stock a 100 unidades.
 
-![Registro de entrada](pruebas/07_entrada.png)
+![Registro de entrada](xx/07_entrada.png)
 
 </details>
 
@@ -585,7 +585,7 @@ Se registra una salida de 20 unidades del producto ingresado anteriormente.
 
 **Resultado esperado:** registro del movimiento de tipo `SALIDA` y disminución del stock de 100 a 80 unidades.
 
-![Registro de salida](pruebas/08_salida.png)
+![Registro de salida](xx/08_salida.png)
 
 </details>
 
@@ -596,7 +596,7 @@ Se realiza una transferencia de 30 unidades del producto hacia otra bodega.
 
 **Resultado esperado:** disminución del stock de la bodega de origen de 80 a 50 unidades e incremento de 30 unidades en la bodega de destino.
 
-![Transferencia de productos](pruebas/09_transferencia.png)
+![Transferencia de productos](xx/09_transferencia.png)
 
 </details>
 
@@ -607,7 +607,7 @@ Se intenta registrar una salida de 100 unidades cuando únicamente existen 50 un
 
 **Resultado esperado:** rechazo de la operación mediante un mensaje de error, conservando las 50 unidades disponibles.
 
-![Validación de stock insuficiente](pruebas/10_stock_insuficiente.png)
+![Validación de stock insuficiente](xx/10_stock_insuficiente.png)
 
 </details>
 
@@ -618,7 +618,7 @@ Se consulta el historial de movimientos asociados a la bodega del empleado despu
 
 **Resultado esperado:** visualización de las entradas, salidas y transferencias exitosas, incluyendo sus fechas, productos y cantidades.
 
-![Historial de movimientos](pruebas/11_historial_movimientos.png)
+![Historial de movimientos](xx/11_historial_movimientos.png)
 
 </details>
 
@@ -629,7 +629,7 @@ Se consultan los reportes administrativos para verificar la distribución de exi
 
 **Resultado esperado:** indicadores coherentes con los movimientos registrados anteriormente.
 
-![Reportes de inventario](pruebas/12_reportes.png)
+![Reportes de inventario](xx/12_reportes.png)
 
 </details>
 
@@ -642,7 +642,7 @@ Se identifica el usuario responsable, el tipo de operación, la entidad afectada
 
 **Resultado esperado:** trazabilidad de las operaciones y conservación del historial de cambios.
 
-![Consulta de auditorías](pruebas/13_auditorias.png)
+![Consulta de auditorías](xx/13_auditorias.png)
 
 </details>
 
