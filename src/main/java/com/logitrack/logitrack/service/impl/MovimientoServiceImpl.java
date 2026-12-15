@@ -48,15 +48,9 @@ public class MovimientoServiceImpl implements MovimientoService {
 
     // Registra un movimiento y actualiza las existencias.
     @Override
-    public MovimientoResponseDto registrar(
-            MovimientoRequestDto dto, String correoUsuario) {
+    public MovimientoResponseDto registrar(MovimientoRequestDto dto) {
 
         Usuario usuario = usuarioAutenticado.obtener();
-
-        if (!usuario.getCorreo().equals(correoUsuario)) {
-            throw new AccessDeniedException(
-                    "El usuario no coincide con el usuario autenticado");
-        }
 
         if (usuario.getRol() != Rol.EMPLEADO) {
             throw new AccessDeniedException(

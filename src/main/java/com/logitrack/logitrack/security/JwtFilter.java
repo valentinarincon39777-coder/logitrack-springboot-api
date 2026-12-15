@@ -41,12 +41,12 @@ public class JwtFilter extends GenericFilter {
 
             String token = header.substring(7);
 
-            String correo = jwtService.validarToken(token);
+            Long usuarioId = jwtService.validarToken(token);
 
-            if (correo != null) {
+            if (usuarioId != null) {
 
                 Usuario usuario = usuarioRepository
-                        .findByCorreo(correo)
+                        .findById(usuarioId)
                         .orElse(null);
 
                 if (usuario != null
@@ -54,7 +54,7 @@ public class JwtFilter extends GenericFilter {
 
                     UsernamePasswordAuthenticationToken auth =
                             new UsernamePasswordAuthenticationToken(
-                                    usuario.getCorreo(),
+                                    usuario.getId().toString(),
                                     null,
                                     List.of(new SimpleGrantedAuthority(
                                             "ROLE_" + usuario.getRol().name()))

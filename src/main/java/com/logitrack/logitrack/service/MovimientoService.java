@@ -8,10 +8,7 @@ import java.util.List;
 
 public interface MovimientoService {
 
-    MovimientoResponseDto registrar(
-            MovimientoRequestDto dto,
-            String correoUsuario
-    );
+    MovimientoResponseDto registrar(MovimientoRequestDto dto);
 
     List<MovimientoResponseDto> listar();
 

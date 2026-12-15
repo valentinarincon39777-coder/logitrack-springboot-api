@@ -28,16 +28,30 @@ public class UsuarioAutenticado {
                 || !autenticacion.isAuthenticated()
                 || "anonymousUser".equals(autenticacion.getPrincipal())) {
 
-            throw new BadCredentialsException("No hay un usuario autenticado");
+            throw new BadCredentialsException(
+                    "No hay un usuario autenticado");
+        }
+
+        Long usuarioId;
+
+        try {
+            usuarioId = Long.valueOf(autenticacion.getName());
+
+        } catch (NumberFormatException ex) {
+
+            throw new BadCredentialsException(
+                    "Identidad del usuario no valida");
         }
 
         Usuario usuario = usuarioRepository
-                .findByCorreo(autenticacion.getName())
+                .findById(usuarioId)
                 .orElseThrow(() -> new BadCredentialsException(
                         "Usuario autenticado no encontrado"));
 
         if (usuario.getEstado() != EstadoUsuario.ACTIVO) {
-            throw new AccessDeniedException("El usuario no esta activo");
+
+            throw new AccessDeniedException(
+                    "El usuario no esta activo");
         }
 
         return usuario;
@@ -49,6 +63,7 @@ public class UsuarioAutenticado {
         Usuario usuario = obtener();
 
         if (usuario.getRol() != Rol.ADMIN) {
+
             throw new AccessDeniedException(
                     "Esta operacion requiere permisos de administrador");
         }

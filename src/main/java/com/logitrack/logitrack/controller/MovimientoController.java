@@ -12,7 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.Principal;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -31,11 +31,10 @@ public class MovimientoController {
             description = "Permite al empleado registrar movimientos desde su bodega asignada"
     )
     public ResponseEntity<MovimientoResponseDto> registrar(
-            @Valid @RequestBody MovimientoRequestDto dto,
-            Principal principal) {
+            @Valid @RequestBody MovimientoRequestDto dto) {
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(movimientoService.registrar(dto, principal.getName()));
+                .body(movimientoService.registrar(dto));
     }
 
     // Lista los movimientos disponibles para el usuario autenticado.

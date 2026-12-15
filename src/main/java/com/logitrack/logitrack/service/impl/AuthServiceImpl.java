@@ -68,7 +68,7 @@ public class AuthServiceImpl implements AuthService {
             bodegaId = asignacion.getBodega().getId();
         }
 
-        String token = jwtService.generarToken(usuario.getCorreo());
+        String token = jwtService.generarToken(usuario.getId());
 
         return new LoginResponseDto(
                 token,

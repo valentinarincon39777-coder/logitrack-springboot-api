@@ -27,10 +27,10 @@ public class JwtService {
     }
 
     // Genera un token para el usuario autenticado.
-    public String generarToken(String correo) {
+    public String generarToken(Long usuarioId) {
 
         return Jwts.builder()
-                .setSubject(correo)
+                .setSubject(usuarioId.toString())
                 .setIssuedAt(new Date())
                 .setExpiration(
                         new Date(System.currentTimeMillis() + EXPIRACION)
@@ -39,16 +39,19 @@ public class JwtService {
                 .compact();
     }
 
-    // Valida el token y obtiene el correo del usuario.
-    public String validarToken(String token) {
+    // Valida el token y obtiene el ID del usuario.
+    public Long validarToken(String token) {
 
         try {
-            return Jwts.parserBuilder()
+
+            String subject = Jwts.parserBuilder()
                     .setSigningKey(obtenerClave())
                     .build()
                     .parseClaimsJws(token)
                     .getBody()
                     .getSubject();
+
+            return Long.valueOf(subject);
 
         } catch (Exception ex) {
 
