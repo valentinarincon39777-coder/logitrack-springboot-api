@@ -41,17 +41,17 @@ public interface InventarioRepository extends JpaRepository<Inventario, Long> {
 
 
     @Query("""
-        SELECT new com.logitrack.logitrack.dto.response.StockTotalProductoResponseDto(
-            p.id,
-            p.codigo,
-            p.nombre,
-            SUM(i.cantidad)
-        )
-        FROM Inventario i
-        JOIN i.producto p
-        GROUP BY p.id, p.codigo, p.nombre
-        ORDER BY p.nombre
-        """)
+    SELECT new com.logitrack.logitrack.dto.response.StockTotalProductoResponseDto(
+        p.id,
+        p.codigo,
+        p.nombre,
+        COALESCE(SUM(i.cantidad), 0L)
+    )
+    FROM Producto p
+    LEFT JOIN Inventario i ON i.producto.id = p.id
+    GROUP BY p.id, p.codigo, p.nombre
+    ORDER BY p.nombre
+    """)
     List<StockTotalProductoResponseDto> stockTotalPorProducto();
 
     List<Inventario> findByBodegaIdAndCantidadLessThan(
