@@ -38,14 +38,12 @@ public interface InventarioRepository extends JpaRepository<Inventario, Long> {
 
 
 
-
-
     @Query("""
     SELECT new com.logitrack.logitrack.dto.response.StockTotalProductoResponseDto(
         p.id,
         p.codigo,
         p.nombre,
-        COALESCE(SUM(i.cantidad), 0L)
+        CAST(COALESCE(SUM(i.cantidad), 0) AS Long)
     )
     FROM Producto p
     LEFT JOIN Inventario i ON i.producto.id = p.id
@@ -53,6 +51,9 @@ public interface InventarioRepository extends JpaRepository<Inventario, Long> {
     ORDER BY p.nombre
     """)
     List<StockTotalProductoResponseDto> stockTotalPorProducto();
+
+
+
 
     List<Inventario> findByBodegaIdAndCantidadLessThan(
             Long bodegaId, Integer cantidad);
