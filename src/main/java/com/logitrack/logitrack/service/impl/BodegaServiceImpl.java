@@ -2,6 +2,7 @@ package com.logitrack.logitrack.service.impl;
 
 import com.logitrack.logitrack.dto.request.BodegaRequestDto;
 import com.logitrack.logitrack.dto.response.BodegaResponseDto;
+import com.logitrack.logitrack.dto.response.BodegaDestinoResponseDto;
 import com.logitrack.logitrack.exception.BadRequestException;
 import com.logitrack.logitrack.mapper.BodegaMapper;
 import com.logitrack.logitrack.model.Bodega;
@@ -31,12 +32,9 @@ import org.springframework.transaction.annotation.Isolation;
 
 import java.util.List;
 
-
 @Service
 @RequiredArgsConstructor
 @Transactional(isolation = Isolation.READ_COMMITTED)
-
-
 public class BodegaServiceImpl implements BodegaService {
 
     private final BodegaRepository bodegaRepository;
@@ -152,6 +150,33 @@ public class BodegaServiceImpl implements BodegaService {
         return bodegaRepository.findByCiudadId(ciudadId)
                 .stream()
                 .map(bodegaMapper::toResponse)
+                .toList();
+    }
+
+    // Lista las bodegas disponibles como destino de una transferencia.
+    @Override
+    public List<BodegaDestinoResponseDto> listarDestinos() {
+
+        Usuario usuario = usuarioAutenticado.obtener();
+
+        if (usuario.getRol() != Rol.EMPLEADO) {
+            throw new AccessDeniedException(
+                    "Solo los empleados pueden consultar destinos de transferencia");
+        }
+
+        Long bodegaOrigenId = usuarioBodegaRepository
+                .findByUsuarioId(usuario.getId())
+                .orElseThrow(() -> new AccessDeniedException(
+                        "El empleado no tiene una bodega asignada"))
+                .getBodega()
+                .getId();
+
+        return bodegaRepository.findAll()
+                .stream()
+                .filter(bodega -> !bodega.getId().equals(bodegaOrigenId))
+                .map(bodega -> new BodegaDestinoResponseDto(
+                        bodega.getId(),
+                        bodega.getNombre()))
                 .toList();
     }
 

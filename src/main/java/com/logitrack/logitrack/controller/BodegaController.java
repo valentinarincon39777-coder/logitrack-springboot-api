@@ -11,6 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+
+import com.logitrack.logitrack.dto.response.BodegaDestinoResponseDto;
+
 import java.util.List;
 
 @RestController
@@ -94,5 +97,17 @@ public class BodegaController {
         bodegaService.eliminar(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+
+    // Lista las bodegas disponibles como destino de transferencia.
+    @GetMapping("/destinos")
+    @Operation(
+            summary = "Listar bodegas de destino",
+            description = "Permite al empleado consultar los destinos disponibles para realizar transferencias"
+    )
+    public ResponseEntity<List<BodegaDestinoResponseDto>> listarDestinos() {
+
+        return ResponseEntity.ok(bodegaService.listarDestinos());
     }
 }
